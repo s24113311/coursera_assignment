@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food, LLC - Premium Menu</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e67e22;
+            --light-bg: #fdfdfd;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            color: #444;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, .navbar-brand, .card-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navbar Logic: Not fixed, scrolls away */
+        .navbar {
+            background-color: var(--primary-color);
+            padding: 1.2rem 0;
+            border-bottom: 5px solid var(--accent-color);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff !important;
+            padding-left: 1rem;
+        }
+
+        /* Mobile Dropdown Styling */
+        .navbar-collapse {
+            background-color: #34495e;
+            border-radius: 0 0 15px 15px;
+            margin-top: 10px;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            padding: 1.5rem !important;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-link:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=1600') center/cover;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-header {
+            font-size: 3.5rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        /* Menu Cards - Forced Consistent Sizing */
+        .menu-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            border: none;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            /* Using flexbox to ensure content stretches correctly */
+            display: flex;
+            flex-direction: column;
+            min-height: 1000px; /* Maintains the specific scrolling requirement */
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-img-top {
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .card-body-custom {
+            padding: 2.5rem;
+            flex-grow: 1; /* Makes body take up remaining space */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-category {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            align-self: flex-start;
+        }
+
+        .btn-action {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 600;
+            border: none;
+            transition: all 0.3s;
+            margin-top: auto; /* Pushes button to the bottom of the card */
+        }
+
+        .btn-action:hover {
+            background-color: var(--accent-color);
+            color: white;
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4);
+        }
+
+        /* Chef AI Recommendation Box */
+        #ai-box {
+            background: #fff;
+            border-left: 5px solid var(--accent-color);
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        @media (max-width: 991px) {
+            .navbar-nav { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar: Not Fixed -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Food, LLC</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav d-lg-none w-100">
+                    <li class="nav-item"><a class="nav-link text-center" href="#chicken">Chicken</a></li>
+                    <li class="nav-item"><a class="nav-link text-center" href="#beef">Beef</a></li>
+                    <li class="nav-item"><a class="nav-link text-center" href="#sushi">Sushi</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <header class="hero">
+        <div class="container">
+            <h1 class="page-header text-center">Our Menu</h1>
+            <p class="lead text-center">Exquisite flavors from our kitchen to your table.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Interactive AI Recommendation Bar -->
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <p class="mb-3">Unsure what to order? Let our "AI Chef" help!</p>
+                <div class="d-flex justify-content-center gap-2 flex-wrap">
+                    <button class="btn btn-outline-dark rounded-pill" onclick="getRecommendation('Chicken')">Recommend Chicken</button>
+                    <button class="btn btn-outline-dark rounded-pill" onclick="getRecommendation('Beef')">Recommend Beef</button>
+                    <button class="btn btn-outline-dark rounded-pill" onclick="getRecommendation('Sushi')">Recommend Sushi</button>
+                </div>
+                <div id="ai-box">
+                    <div id="ai-loading" class="spinner-border spinner-border-sm text-warning" role="status" style="display:none"></div>
+                    <p id="ai-text" class="mb-0 italic"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid Row with match-height logic -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <!-- Chicken Section -->
+            <div class="col d-flex" id="chicken">
+                <div class="menu-card w-100">
+                    <img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&q=80&w=800" alt="Chicken" class="card-img-top">
+                    <div class="card-body-custom">
+                        <span class="card-category">Poultry</span>
+                        <h3 class="card-title">Artisan Chicken</h3>
+                        <p>Locally sourced, free-range chicken marinated for 48 hours in a blend of Mediterranean citrus and wild rosemary.</p>
+                        <p>Our cooking process involves a two-stage sear followed by a slow-roast, ensuring the exterior is crisp while the interior retains every drop of flavor.</p>
+                        
+                        <!-- Fixed spacer to ensure visual consistency and force scroll -->
+                        <div style="height: 500px;"></div>
+                        
+                        <button class="btn-action w-100" onclick="showDetails('Chicken')">View Full Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Beef Section -->
+            <div class="col d-flex" id="beef">
+                <div class="menu-card w-100">
+                    <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&q=80&w=800" alt="Gourmet Beef Steak" class="card-img-top">
+                    <div class="card-body-custom">
+                        <span class="card-category">Steakhouse</span>
+                        <h3 class="card-title">Prime Beef</h3>
+                        <p>Hand-selected Prime cuts aged for 28 days. Our beef comes from herds raised on the lush pastures of the Midwest.</p>
+                        <p>Expertly butchered in-house, each steak is finished with smoked sea salt and served with a side of truffle-infused jus.</p>
+                        
+                        <div style="height: 500px;"></div>
+                        
+                        <button class="btn-action w-100" onclick="showDetails('Beef')">View Full Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sushi Section -->
+            <div class="col d-flex" id="sushi">
+                <div class="menu-card w-100">
+                    <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&q=80&w=800" alt="Sushi" class="card-img-top">
+                    <div class="card-body-custom">
+                        <span class="card-category">Japanese</span>
+                        <h3 class="card-title">Fresh Sushi</h3>
+                        <p>The finest Tsukiji-market quality seafood, flown in daily. Experience the balance of traditional technique and modern flair.</p>
+                        <p>Our Shari (rice) is seasoned with aged Akazu vinegar, creating a deep profile that enhances the natural sweetness of the fish.</p>
+                        
+                        <div style="height: 500px;"></div>
+                        
+                        <button class="btn-action w-100" onclick="showDetails('Sushi')">View Full Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for Quick View -->
+    <div class="modal fade" id="infoModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="modalTitle">Menu Detail</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center" id="modalBody">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const apiKey = ""; 
+
+        async function getRecommendation(type) {
+            const aiBox = document.getElementById('ai-box');
+            const aiText = document.getElementById('ai-text');
+            const loader = document.getElementById('ai-loading');
+            
+            aiBox.style.display = 'block';
+            aiText.innerText = "Consulting the Chef...";
+            loader.style.display = 'inline-block';
+
+            const prompt = `Act as a gourmet chef. Recommend a specific unique dish for someone looking for ${type} at Food, LLC. Keep it under 25 words and sound very appetizing.`;
+
+            try {
+                let response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }]
+                    })
+                });
+
+                if (!response.ok) throw new Error("API Error");
+                
+                const data = await response.json();
+                const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "Chef recommends our daily special!";
+                aiText.innerText = `👨‍🍳 Chef's Choice: ${text}`;
+            } catch (error) {
+                aiText.innerText = "The Chef is busy in the kitchen, but recommends the " + type + " anyway!";
+            } finally {
+                loader.style.display = 'none';
+            }
+        }
+
+        function showDetails(type) {
+            const modal = new bootstrap.Modal(document.getElementById('infoModal'));
+            document.getElementById('modalTitle').innerText = `${type} Selection`;
+            document.getElementById('modalBody').innerHTML = `
+                <p>Our ${type} selection includes over 15 variations specifically curated for seasonal availability.</p>
+                <p class="text-muted">Available for Dine-in and Carry-out.</p>
+                <button class="btn btn-warning rounded-pill mt-3" data-bs-dismiss="modal">Add to Order</button>
+            `;
+            modal.show();
+        }
+    </script>
+</body>
+</html>
